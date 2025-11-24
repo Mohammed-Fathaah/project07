@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h2>second page</h2>
+    <a href="../">Go back</a>
+    <form action="../sample/" method="post">
+        {% csrf_token %}
+        <select name="course" id="">
+            <option selected disabled>--Select Course--</option>
+            {% for i in crs %}
+            <option value="{{i}}">{{i}}</option>
+            {% endfor %}
+        </select>
+        <input type="submit" value="search">
+    </form>
+    <a href="../sample">Clear filter</a>
+    <table>
+        <tr>
+            <th>name</th>
+            <th>age</th>
+            <th>course</th>
+            <th>email</th>
+            <th>actions</th>
+        </tr>
+        {% for i in stds %}
+        <tr>
+            <td>{{i.name}}</td>
+            <td>{{i.age}}</td>
+            <td>{{i.course}}</td>
+            <td>{{i.email}}</td>
+            <td>
+                <a href="../edit/{{i.pk}}">Edit</a>
+                <a href="../delete/{{i.pk}}" onclick="alert('Are you sure you want to delete this student!!!')">Delete</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+</body>
+</html>
